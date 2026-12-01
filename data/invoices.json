@@ -1,0 +1,132 @@
+[
+  {
+    "invoiceDate": "2026-12-01",
+    "dueDate": "",
+    "customerName": "Swarnim Das",
+    "customerAddress": "Khosh Bagan, Agartala",
+    "customerPhone": "7005400108",
+    "lineItems": [
+      {
+        "productName": "Shola Topor ",
+        "imageUrl": "",
+        "hasImage": false,
+        "quantity": 4,
+        "unitPrice": 650,
+        "lineTotal": 2600
+      },
+      {
+        "productName": "Shola topor",
+        "imageUrl": "",
+        "hasImage": false,
+        "quantity": 4,
+        "unitPrice": 700,
+        "lineTotal": 2800
+      },
+      {
+        "productName": "Shola topor",
+        "imageUrl": "",
+        "hasImage": false,
+        "quantity": 16,
+        "unitPrice": 750,
+        "lineTotal": 12000
+      },
+      {
+        "productName": "packaging box",
+        "imageUrl": "",
+        "hasImage": false,
+        "quantity": 1,
+        "unitPrice": 2000,
+        "lineTotal": 2000
+      },
+      {
+        "productName": "Shola Kadam chain",
+        "imageUrl": "",
+        "hasImage": false,
+        "quantity": 55,
+        "unitPrice": 13,
+        "lineTotal": 715
+      }
+    ],
+    "showImages": true,
+    "subtotal": 20115,
+    "totalAmount": 20115,
+    "advanceReceived": 10000,
+    "remainingDue": 10115,
+    "paymentStatus": "partially_paid",
+    "notes": "• Handcrafted Sholapith products.\n• Handle with care. Keep away from moisture.\n• For custom orders, please contact us in advance.",
+    "paymentInstructions": "",
+    "termsAndConditions": "",
+    "_id": "inv_1796123249152_nz98m",
+    "invoiceNumber": "INV-00003",
+    "createdAt": "2026-12-01T11:07:29.152Z",
+    "updatedAt": "2026-12-01T11:49:51.455Z"
+  },
+  {
+    "invoiceDate": "2026-11-27",
+    "dueDate": "",
+    "customerName": "Nandita ",
+    "customerAddress": "kolkata",
+    "customerPhone": "9080321233",
+    "lineItems": [
+      {
+        "productName": "Shola palki",
+        "imageUrl": "",
+        "hasImage": false,
+        "quantity": 1,
+        "unitPrice": 4000,
+        "lineTotal": 4000
+      }
+    ],
+    "showImages": true,
+    "subtotal": 4000,
+    "totalAmount": 4000,
+    "advanceReceived": 2900,
+    "remainingDue": 1100,
+    "paymentStatus": "partially_paid",
+    "notes": "• Handcrafted Sholapith products.\n• Handle with care. Keep away from moisture.\n• For custom orders, please contact us in advance.",
+    "paymentInstructions": "",
+    "termsAndConditions": "",
+    "_id": "inv_1795791075969_d29dx",
+    "invoiceNumber": "INV-00002",
+    "createdAt": "2026-11-27T14:51:15.969Z",
+    "updatedAt": "2026-11-27T14:51:15.969Z"
+  },
+  {
+    "invoiceDate": "2026-11-27",
+    "dueDate": "",
+    "customerName": "Nupur Saha",
+    "customerAddress": "Kolkata baguiati",
+    "customerPhone": "",
+    "lineItems": [
+      {
+        "productName": "Shola palki",
+        "imageUrl": "/uploads/img_1795786916883_6jl3m9.jpg",
+        "hasImage": true,
+        "quantity": 1,
+        "unitPrice": 4000,
+        "lineTotal": 4000
+      },
+      {
+        "productName": "Shola hathi",
+        "imageUrl": "",
+        "hasImage": false,
+        "quantity": 1,
+        "unitPrice": 3990,
+        "lineTotal": 3990
+      }
+    ],
+    "showImages": true,
+    "subtotal": 7990,
+    "totalAmount": 7990,
+    "advanceReceived": 5000,
+    "remainingDue": 2990,
+    "paymentStatus": "partially_paid",
+    "notes": "• Handcrafted Sholapith products.\n• Handle with care. Keep away from moisture.\n• For custom orders, please contact us in advance.",
+    "paymentInstructions": "",
+    "termsAndConditions": "",
+    "_id": "inv_1795786969768_afn8z",
+    "invoiceNumber": "INV-00001",
+    "createdAt": "2026-11-27T13:42:49.768Z",
+    "updatedAt": "2026-11-27T13:42:49.768Z"
+  }
+]
