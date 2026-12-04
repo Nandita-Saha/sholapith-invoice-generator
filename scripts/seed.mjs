@@ -75,8 +75,8 @@ async function seed() {
     {
       businessName: 'Nupur Bagchi Saha (Sholapith)',
       proprietorName: 'Nupur Bagchi Saha',
-      phone: '+91 98301 23456',
-      address: '24/B Artists Lane, Kumartuli, Kolkata, West Bengal - 700005',
+      phone: '+91 9775600370',
+      address: 'Kolkata, West Bengal - 700059',
       email: 'nupur.sholapith@gmail.com',
     },
     { upsert: true, new: true }

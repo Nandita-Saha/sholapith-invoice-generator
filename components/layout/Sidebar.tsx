@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
 import {
@@ -51,9 +52,8 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-full w-64 z-50 flex flex-col transform transition-transform duration-300 lg:translate-x-0 ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        }`}
+        className={`fixed top-0 left-0 h-full w-64 z-50 flex flex-col transform transition-transform duration-300 lg:translate-x-0 ${isOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
         style={{ background: '#17396B' }}
       >
         {/* Logo */}
@@ -64,6 +64,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               style={{ background: '#C6A15B' }}
             >
               <Feather className="w-5 h-5 text-white" />
+              {/* <Image src="/logo.png" alt="Logo" width={80} height={80} className="rounded-xl object-contain border" style={{ borderColor: '#E8E0D0' }} /> */}
             </div>
             <div>
               <p className="text-white font-bold text-sm leading-tight">Nupur Invoice</p>
@@ -82,11 +83,10 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               key={href}
               href={href}
               onClick={onClose}
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
-                isActive(href)
-                  ? 'text-white'
-                  : 'text-white/60 hover:text-white hover:bg-white/10'
-              }`}
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${isActive(href)
+                ? 'text-white'
+                : 'text-white/60 hover:text-white hover:bg-white/10'
+                }`}
               style={isActive(href) ? { background: '#C6A15B' } : {}}
             >
               <Icon className="w-5 h-5 flex-shrink-0" />

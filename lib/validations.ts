@@ -70,9 +70,20 @@ export const InvoiceSchema = z.object({
   notes: z.string().optional(),
   paymentInstructions: z.string().optional(),
   termsAndConditions: z.string().optional(),
+  isCancelled: z.boolean().optional(),
+});
+
+export const PaymentSchema = z.object({
+  invoiceId: z.string().min(1, 'Invoice ID is required'),
+  amount: z.number().positive('Payment amount must be greater than zero'),
+  paymentDate: z.string().min(1, 'Payment date is required'),
+  paymentMethod: z.enum(['Cash', 'UPI', 'Bank Transfer', 'Card', 'Cheque', 'Other']).default('UPI'),
+  reference: z.string().max(120).optional(),
+  notes: z.string().max(500).optional(),
 });
 
 export type BusinessSettingsFormData = z.infer<typeof BusinessSettingsSchema>;
 export type ProductFormData = z.infer<typeof ProductSchema>;
 export type InvoiceFormData = z.infer<typeof InvoiceSchema>;
 export type LineItemFormData = z.infer<typeof LineItemSchema>;
+export type PaymentFormData = z.infer<typeof PaymentSchema>;

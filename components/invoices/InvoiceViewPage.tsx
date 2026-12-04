@@ -58,6 +58,7 @@ export default function InvoiceViewPage({ invoiceId }: Props) {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [downloadingPdf, setDownloadingPdf] = useState(false);
   const printRef = useRef<HTMLDivElement>(null);
+  const autoDownloadTriggered = useRef(false);
 
   useEffect(() => {
     Promise.all([
@@ -76,6 +77,17 @@ export default function InvoiceViewPage({ invoiceId }: Props) {
     }).catch(() => toast.error('Failed to load invoice'))
       .finally(() => setLoading(false));
   }, [invoiceId, router]);
+
+  useEffect(() => {
+    if (!loading && invoice && !autoDownloadTriggered.current) {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('download') === '1') {
+        autoDownloadTriggered.current = true;
+        handleDownloadPDF();
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, invoice]);
 
   const handlePrint = () => {
     window.print();

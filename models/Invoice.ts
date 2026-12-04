@@ -25,6 +25,7 @@ export interface IInvoice extends Document {
   notes?: string;
   paymentInstructions?: string;
   termsAndConditions?: string;
+  isCancelled?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -59,6 +60,7 @@ const InvoiceSchema = new Schema<IInvoice>(
     notes: { type: String },
     paymentInstructions: { type: String },
     termsAndConditions: { type: String },
+    isCancelled: { type: Boolean, default: false, index: true },
   },
   { timestamps: true }
 );

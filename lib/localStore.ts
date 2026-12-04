@@ -56,8 +56,47 @@ export interface LocalInvoice {
   notes?: string;
   paymentInstructions?: string;
   termsAndConditions?: string;
+  isCancelled?: boolean;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface LocalPayment {
+  _id: string;
+  invoiceId: string;
+  invoiceNumber: string;
+  customerName: string;
+  amount: number;
+  paymentDate: string;
+  paymentMethod: 'Cash' | 'UPI' | 'Bank Transfer' | 'Card' | 'Cheque' | 'Other';
+  reference?: string;
+  notes?: string;
+  isInitialAdvance: boolean;
+  isCancelled: boolean;
+  createdAt: string;
+}
+
+export async function getLocalPayments(invoiceId?: string): Promise<LocalPayment[]> {
+  const payments = await readJsonFile<LocalPayment[]>('payments.json', []);
+  const active = payments.filter((p) => !p.isCancelled);
+  if (invoiceId) {
+    return active.filter((p) => p.invoiceId === invoiceId);
+  }
+  return active;
+}
+
+export async function saveLocalPayment(
+  data: Omit<LocalPayment, '_id' | 'createdAt'>
+): Promise<LocalPayment> {
+  const payments = await readJsonFile<LocalPayment[]>('payments.json', []);
+  const newPayment: LocalPayment = {
+    ...data,
+    _id: `pay_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+    createdAt: new Date().toISOString(),
+  };
+  payments.unshift(newPayment);
+  await writeJsonFile('payments.json', payments);
+  return newPayment;
 }
 
 export async function getLocalInvoices(params?: {

@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/mongodb';
 import Invoice from '@/models/Invoice';
+import Payment from '@/models/Payment';
 import { getNextInvoiceNumber } from '@/models/InvoiceCounter';
 import { requireAuth } from '@/lib/session';
 import { InvoiceSchema } from '@/lib/validations';
 import { calculatePaymentStatus } from '@/lib/utils';
-import { getLocalInvoices, saveLocalInvoice } from '@/lib/localStore';
+import { parseBusinessDate } from '@/lib/dateUtils';
+import { getLocalInvoices, saveLocalInvoice, saveLocalPayment } from '@/lib/localStore';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,8 +26,9 @@ export async function GET(req: NextRequest) {
   try {
     await connectDB();
 
+    const includeCancelled = searchParams.get('includeCancelled') === 'true';
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const query: any = {};
+    const query: any = includeCancelled ? {} : { isCancelled: { $ne: true } };
 
     if (search) {
       query.$or = [
@@ -95,15 +98,15 @@ export async function POST(req: NextRequest) {
     const remainingDue = totalAmount - advance;
     const paymentStatus = calculatePaymentStatus(totalAmount, advance);
 
-    // Try MongoDB first
     try {
       await connectDB();
       const invoiceNumber = await getNextInvoiceNumber();
+      const parsedInvoiceDate = parseBusinessDate(data.invoiceDate);
 
       const invoice = await Invoice.create({
         invoiceNumber,
-        invoiceDate: new Date(data.invoiceDate),
-        dueDate: data.dueDate ? new Date(data.dueDate) : undefined,
+        invoiceDate: parsedInvoiceDate,
+        dueDate: data.dueDate ? parseBusinessDate(data.dueDate) : undefined,
         customerName: data.customerName,
         customerAddress: data.customerAddress,
         customerPhone: data.customerPhone,
@@ -117,7 +120,22 @@ export async function POST(req: NextRequest) {
         notes: data.notes,
         paymentInstructions: data.paymentInstructions,
         termsAndConditions: data.termsAndConditions,
+        isCancelled: Boolean(data.isCancelled),
       });
+
+      if (advance > 0 && !invoice.isCancelled) {
+        await Payment.create({
+          invoiceId: invoice._id,
+          invoiceNumber: invoice.invoiceNumber,
+          customerName: invoice.customerName,
+          amount: advance,
+          paymentDate: parsedInvoiceDate,
+          paymentMethod: 'Cash',
+          notes: 'Initial advance received on invoice creation',
+          isInitialAdvance: true,
+          isCancelled: false,
+        });
+      }
 
       return NextResponse.json({ success: true, data: invoice }, { status: 201 });
     } catch (dbError) {
@@ -139,7 +157,22 @@ export async function POST(req: NextRequest) {
         notes: data.notes,
         paymentInstructions: data.paymentInstructions,
         termsAndConditions: data.termsAndConditions,
+        isCancelled: Boolean(data.isCancelled),
       });
+
+      if (advance > 0 && !localInvoice.isCancelled) {
+        await saveLocalPayment({
+          invoiceId: localInvoice._id,
+          invoiceNumber: localInvoice.invoiceNumber,
+          customerName: localInvoice.customerName,
+          amount: advance,
+          paymentDate: parseBusinessDate(data.invoiceDate).toISOString(),
+          paymentMethod: 'Cash',
+          notes: 'Initial advance received on invoice creation',
+          isInitialAdvance: true,
+          isCancelled: false,
+        });
+      }
 
       return NextResponse.json({ success: true, data: localInvoice }, { status: 201 });
     }
